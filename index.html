@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sulzone Brand Studies - Biocare</title>
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #001a33, #004080, #0066cc);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 34, 68, 0.95);
+      padding: 20px;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      gap: 15px;
+    }
+    header img {
+      height: 60px;
+      cursor: pointer;
+      background: white;
+      padding: 6px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+    header img:hover { transform: scale(1.1); }
+    header h1 {
+      text-align: center;
+      font-size: 42px;
+      margin: 0;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: auto;
+      padding: 14px;
+      background: rgba(0, 34, 68, 0.95);
+      color: white;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 -4px 10px rgba(0,0,0,0.3);
+    }
+    footer img { height: 20px; background: white; padding: 3px; border-radius: 4px; }
+    table.dataTable thead th { background-color: #003366; color: white; text-align: center; }
+    table.dataTable tbody tr:nth-child(even) { background-color: #f2f6fc; }
+    table.dataTable tbody tr { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    table.dataTable tbody tr:hover {
+      background-color: #dce8f7;
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_info { display: none; }
+    #studiesTable_filter { display: none; }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+      margin: 40px auto;
+      width: 95%;
+      max-width: 1400px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s ease forwards;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+    .article-link {
+      font-weight: bold;
+      color: #003366;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .article-link:hover { text-decoration: underline; color: #0055aa; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="logo.png" alt="Biocare Logo" onclick="window.open('https://www.biocare.com.pk','_blank')">
+    <h1>Sulzone Brand Studies Database</h1>
+  </header>
+
+  <div class="card">
+    <table id="studiesTable" class="display" style="width:100%">
+      <thead>
+        <tr>
+          <th>Article Title</th>
+          <th>Authors</th>
+          <th>Journal</th>
+          <th>Year</th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr>
+          <td><a href="pdfs/lumbar_osteomyelitis_with_pseudomonas.pdf" target="_blank" class="article-link">Lumbar Osteomyelitis with Pseudomonas</a></td>
+          <td>Nasim Sabir¹, Sohail Rafi², Imtiaz Hashmi², Badar Jahan Farooqi¹</td>
+          <td>JPMA - Journal of Pakistan Medical Association; Vol. 57, No. 10</td>
+          <td>2007</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/antibiotic_susceptibility_pattern_in_a_tertiary_care_institution.pdf" target="_blank" class="article-link">Antibiotic Susceptibility Pattern in a Tertiary Care Institution</a></td>
+          <td>Humaira Zafar, Misbah Zaheer, Kausar Izhar, Mobina Dhodhy, Abbas Hayat</td>
+          <td>Journal of Rawalpindi Medical College (JRMC), 12(1):41-43</td>
+          <td>2008</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/outcome_of_childhood_tuberculosis_on_category_based_treatment.pdf" target="_blank" class="article-link">Outcome of Childhood Tuberculosis on Category Based Treatment</a></td>
+          <td>Choudhury Habibur Rasul, M. Abul Hasan, Pradip Kumar Debnath</td>
+          <td>Infectious Diseases Journal of Pakistan; Volume 18 Issue 02</td>
+          <td>2009</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/ear_infections_in_karachi_the_frequency_and_antibiotic_resistance_of_bacterial_isolates.pdf" target="_blank" class="article-link">Ear infections in Karachi: The Frequency and Antibiotic Resistance of Bacterial isolates</a></td>
+          <td>Farhan Essa Abdullah¹, Pooja Kumari Khatri²,Najla Abdulnabi Alzadjali³,Anum Deedar Ali⁴ , Geeta Bhagia⁵</td>
+          <td>Pakistan Journal of Medical Sciences, Vol. 27 No. 1</td>
+          <td>2011</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/epidemiology_and_antibiotic_susceptibility_of_bacterial_isolates_from_northern_pakistan.pdf" target="_blank" class="article-link">Epidemiology and antibiotic susceptibility of bacterial isolates  from Northern Pakistan</a></td>
+          <td>Jawad Ahmed¹*, Abdul Hamid Jan², Ghareeb Nawaz³  Mumraiz Khan²</td>
+          <td>African Journal of Microbiology Research; Vol. 5(28),  pp. 4949-4955</td>
+          <td>2011</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/a_case_report_of_mucormycosis_of_faciotemporal_region_mimicking_as_bacterial_necrotizing_fasciitis.pdf" target="_blank" class="article-link">A Case Report of Mucormycosis of Faciotemporal Region  Mimicking as Bacterial Necrotizing Fasciitis</a></td>
+          <td>Waqar Jeelani, Yousaf Kamal</td>
+          <td>World Journal of Dentistry, 3(4):355-358</td>
+          <td>2012</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/prevalence_of_urinary_tract_infections_and_their_antibiotic_sensitivity_in_tertiary_care_hospital_lahore.pdf" target="_blank" class="article-link">Prevalence of Urinary Tract Infections and their Antibiotic  Sensitivity in Tertiary Care Hospital Lahore</a></td>
+          <td>Ahmad Naeem Sajed¹, Uzma Batool3, Dr. Shaghufta Iram², Prof. Dr. Noshin Wasim Yousaf², Muhammad Nadeem Asghar⁴, Sana Khan², Muhammad Naeem Mukhtar⁴ , Mubashir Akbar⁴ , Sajid Ali⁴</td>
+          <td>Journal of Dental and Medical Sciences (IOSR-JDMS), Volume 13, Issue 12 Ver. II, PP 57-61</td>
+          <td>2014</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/urinary_tract_infection_in_diabetic_patients_causative_bacteria_and_antibiotic_sensitivity.pdf" target="_blank" class="article-link">URINARY TRACT INFECTION IN DIABETIC PATIENTS; CAUSATIVE BACTERIA AND ANTIBIOTIC SENSITIVITY</a></td>
+          <td>Muhammad Ijaz, Saeed Ali, Sohaib Muhammad Khan, Moeez Hassan, Imtiaz Hussain Bangash</td>
+          <td>J. Med. Sci. (Peshawar), Vol. 22, No. 3: 110-114</td>
+          <td>2014</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/pathogens_and_their_antibiotic_sensivity_patterns_in_community_acquired_bacterial_infections_of_skin.pdf" target="_blank" class="article-link">Pathogens and Their Antibiotic Sensivity Patterns in Community  Acquired Bacterial Infections of Skin</a></td>
+          <td>Malik Muhammad Haneef ¹, Saman Zia ¹</td>
+          <td>Journal of sheikh Zayed Medical College, 5(3): 658-661</td>
+          <td>2014</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/antimicrobial_susceptibilty_profile_of_bacterial_pathogens_in_surgical_site_infections_at_a_tertiary_care_hospital_in_rawalpindi_pakistan.pdf" target="_blank" class="article-link">Antimicrobial Susceptibilty Profile of Bacterial Pathogens in Surgical Site Infections at a Tertiary Care Hospital in Rawalpindi, Pakistan</a></td>
+          <td>Amaila Qaisar¹*, Naeem Akhtar¹, Rao Waqas Akhtar², Waqas Latif²</td>
+          <td>Journal of Infection and Molecular Biology; 3(3): 57-61.</td>
+          <td>2015</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/sensitivity_patterns_of_pseudomonas_aeruginosa_isolates_obtained_from_clinical_specimens_in_peshawar.pdf" target="_blank" class="article-link">SENSITIVITY PATTERNS OF PSEUDOMONAS AERUGINOSA ISOLATES OBTAINED FROM CLINICAL SPECIMENS IN PESHAWAR</a></td>
+          <td>Syed Hussain Abbas, Muhammad Zia ul Islam Khan, Mohammad Naeem*,  Muhammad Adil, Syeda Maria Naz, Ayasha Khan**, Muhammad Usman Khan</td>
+          <td>J Ayub Med Coll Abbottabad, 27(2):329–32</td>
+          <td>2015</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/antibiotic_resistance_profile_of_gram_negative_bacterial_isolates_collected_from_various_hospital_and_labs_of_karachi_pakistan.pdf" target="_blank" class="article-link">ANTIBIOTIC RESISTANCE PROFILE OF GRAM NEGATIVE BACTERIAL ISOLATES COLLECTED FROM VARIOUS HOSPITAL AND LABS OF KARACHI, PAKISTAN</a></td>
+          <td>¹Saima Mohsin*, ²Amna Saeed</td>
+          <td>International Journal of Current Research, Vol. 7, Issue # 03, pp.13699-13702</td>
+          <td>2015</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/microbiology_of_bile_in_symptomatic_uncomplicated_gallstone_disease.pdf" target="_blank" class="article-link">MICROBIOLOGY OF BILE IN SYMPTOMATIC UNCOMPLICATED  GALLSTONE DISEASE</a></td>
+          <td>Maqsood Ahmad, Muhammad Riaz Akhtar*, Adnan Ali**,  Asrar Ahmad, Javed Sajjad Hashmi</td>
+          <td>Pak Armed Forces Medical Journal; 65(4): 491-93</td>
+          <td>2015</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/prevalence_of_multi_drug_resistant_uropathogenic_escherichia_coli_in_potohar_region_of_pakistan.pdf" target="_blank" class="article-link">Prevalence of Multi-drug resistant Uropathogenic Escherichia coli in Potohar Region of Pakistan</a></td>
+          <td>Ihsan Alis¹, Zara Rafaque¹, Safia Ahmed¹, Sajid Malik², Javid Iqbal Dasti¹</td>
+          <td>Asian Pacific Journal of Tropical Biomedicine, 6(1): 60–66</td>
+          <td>2016</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/prevalence_and_resistance_of_acinetobacter_baumannii_isolated_at_hyatabad_medical_complex_khyber_pakhtunkhwa_pakistan.pdf" target="_blank" class="article-link">Prevalence and Resistance of Acinetobacter baumannii isolated at Hyatabad Medical Complex, Khyber Pakhtunkhwa, Pakistan</a></td>
+          <td>Said Hassan¹, Farhad Ali², Ibrar Alam²*, Rahmat Gul³</td>
+          <td>Journal of Coastal Life Medicine, 4(9): 726-730</td>
+          <td>2016</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/sensitivity_resistance_of_microorganisms_in_infected_surgical_wounds_on_surgical_floor_of_mayo_hospital.pdf" target="_blank" class="article-link">Sensitivity &amp; Resistance of Microorganisms in Infected Surgical Wounds on Surgical Floor of Mayo Hospital</a></td>
+          <td>Muhammad Ahmad Ghazi, Yasir Akram,  Muhammad Arshad Cheema</td>
+          <td>Annals of King Edward Medical University  Lahore Pakistan, Vol 11 No. 3</td>
+          <td>2016</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/gross_pyuric_diabetics_with_uncontrolled_glycemia_pattern_of_pathogenic_organisms_and_antimicrobial_susceptibility.pdf" target="_blank" class="article-link">GROSS PYURIC DIABETICS WITH UNCONTROLLED GLYCEMIA:  PATTERN OF PATHOGENIC ORGANISMS AND ANTIMICROBIAL SUSCEPTIBILITY</a></td>
+          <td>Syed Fahim Shah¹, Sohail Aziz Paracha²</td>
+          <td>Khyber Medical University Journal, Vol. 8 No. 4</td>
+          <td>2016</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/extended_spectrum_beta_lactamases_and_metallobeta_lactamases_an_update_from_lahore_pakistan.pdf" target="_blank" class="article-link">EXTENDED SPECTRUM BETA LACTAMASES AND METALLOBETA- LACTAMASES: AN UPDATE FROM LAHORE, PAKISTAN</a></td>
+          <td>Noor Ul Ain¹, Samyyia Abrar¹, Kiran Nazeer¹and Saba Riaz¹,²*</td>
+          <td>EUROPEAN JOURNAL OF PHARMACEUTICAL AND  MEDICAL RESEARCH; 3(9), 92-97</td>
+          <td>2016</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/a_cross_sectional_overview_of_the_susceptibility_pattern_of_antibiotics_and_major_disease_causing_isolates_in_urinary_tract_infection_patients_in_pakistan.pdf" target="_blank" class="article-link">A CROSS-SECTIONAL OVERVIEW OF THE SUSCEPTIBILITY PATTERN OF ANTIBIOTICS AND MAJOR DISEASE CAUSING ISOLATES IN URINARY TRACT INFECTION PATIENTS IN PAKISTAN</a></td>
+          <td>Maheen Nafees Khan*, Saima Ayub, Ayesha Afzal,  Mehjabeen Shafiq, Fasiyah Masood</td>
+          <td>WORLD JOURNAL OF PHARMACY AND  PHARMACEUTICAL SCIENCES; Volume 5, Issue 9, 67-77</td>
+          <td>2016</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/bacteriological_spectrum_of_surgical_wound_infections.pdf" target="_blank" class="article-link">Bacteriological Spectrum of Surgical Wound Infections</a></td>
+          <td>Adeel Ahmad ¹, Muhammad Saeed ², Shahida Hussain³, Maqsood Ahmad ⁴ , Asim Tahir ⁵, Farhan Rasheed ⁶</td>
+          <td>Annals of Pakistan Institute of Medical Sciences</td>
+          <td>2016</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/causative_organisms_and_their_sensitivity_pattern_of_urinary_tract_infection_in_children.pdf" target="_blank" class="article-link">Causative Organisms and Their Sensitivity Pattern of Urinary Tract  Infection in Children</a></td>
+          <td>Sidra Tul Muntaha¹, Mutassim Ismail², Farhan Hassan³</td>
+          <td>JOURNAL OF ISLAMIC INTERNATIONAL  MEDICAL COLLEGE (JIIMC), Vol. 11, No.4</td>
+          <td>2016</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/gender_differences_in_the_microbiology_of_urinary_tract_infections_in_urolithiasis_patients.pdf" target="_blank" class="article-link">Gender Differences in the Microbiology of Urinary Tract Infections in Urolithiasis Patients</a></td>
+          <td>Mashood Iqbal, Arsalan Manzoor, Manzoor Hussain</td>
+          <td>Pakistan Journal of Surgery, 33(4):269-272</td>
+          <td>2017</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/frequency_of_urinary_tract_infection_in_children_and_their_sensitivity_pattern_in_swat.pdf" target="_blank" class="article-link">FREQUENCY OF URINARY TRACT INFECTION IN CHILDREN AND  THEIR SENSITIVITY PATTERN IN SWAT</a></td>
+          <td>Israrul Haq¹, Amreeklal¹, Amin Ullah¹, Ashfaq Ahmad¹,  Anila Akram², Salma Siraj²</td>
+          <td>Journal of Saidu Medical College;7(1) : 8 - 11.</td>
+          <td>2017</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/high_vaginal_swabs_frequency_and_antimicrobial_susceptibility_of_gram_negative_rods_isolated_from_high_vaginal_swabs.pdf" target="_blank" class="article-link">HIGH VAGINAL SWABS; FREQUENCY AND ANTIMICROBIAL  SUSCEPTIBILITY OF GRAM NEGATIVE RODS ISOLATED FROM HIGH VAGINAL SWABS</a></td>
+          <td>Shamas Pervaiz¹, Faiza Sarwar², Dr. Abdul Rauf ³, Muhammad Saifullah ⁴</td>
+          <td>The Professional Medical Journal, 24(4):622-626.</td>
+          <td>2017</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/identification_and_antimicrobial_susceptibility_profile_of_bacterial_pathogens_isolated_from_wound_infections_in_a_teaching_hospital_peshawar_pakistan.pdf" target="_blank" class="article-link">Identification and Antimicrobial Susceptibility Profile of Bacterial Pathogens Isolated From Wound Infections in a Teaching Hospital, Peshawar, Pakistan</a></td>
+          <td>Ibrar Khan¹,*, Naveed Sarwar¹,, Bashir Ahmad¹,, Sadiq Azam¹, Noor Rehman¹,²</td>
+          <td>Advancements in Life Sciences – International  Quarterly Journal of Biological Sciences, Volume 5 | Issue 1</td>
+          <td>2017</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/antimicrobial_resistance_pattern_of_escherichia_coli_isolated_from_samples_at_holy_family_hospital_rawalpindi.pdf" target="_blank" class="article-link">Antimicrobial Resistance Pattern of Escherichia Coli Isolated from Samples at Holy Family Hospital, Rawalpindi</a></td>
+          <td>Abdullah Nasir¹, Muhammad Sheharyar Khan¹, Muhammad Daniyal Munawar¹, Sophia Khan²</td>
+          <td>Journal of Rawalpindi Medical College Students  Supplement, 22(S-1): 31-35</td>
+          <td>2018</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/bacteriological_profile_and_antibiogram_of_cultures_isolated_from_tracheal_secretions.pdf" target="_blank" class="article-link">Bacteriological Profile and Antibiogram of Cultures Isolated from Tracheal  Secretions</a></td>
+          <td>Hassaan Ahmad ¹, Abdullah Sadiq ² , Hamza Waqar Bhatti ², Awais A. Bhatti ¹, Ahsan Tameezud-din³, Ahmed Ibrahim³ , Noman A. Chaudhary ²</td>
+          <td>Cureus;  11(6)</td>
+          <td>2019</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/isolation_and_identification_of_extended_spectrum_beta_lactamase_esbl_escherichia_coli_and_klebsiella_pneumonia_in_urine_samples_of_uti_patients.pdf" target="_blank" class="article-link">Isolation and Identification of Extended Spectrum Beta Lactamase (ESBL)  Escherichia coli and Klebsiella pneumonia in Urine Samples of UTI Patients</a></td>
+          <td>Nighat Aziz ¹ , Tabbassum Imran ² , Hafiz Amjad Husain ³, Mahrukh Naseem ⁴ , Masroor Hussain ⁵ , NayabKhan ⁴, Humera Nazir ⁶, Arshia Sumbal  ⁴, Ruquia Abdul Wahid  ⁴ and Abdul Jabbar ⁷*</td>
+          <td>Indian Journal of Natural Sciences; Vol.9, Issue 54</td>
+          <td>2019</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/evaluation_of_multi_drug_resistance_in_biofilm_forming_klebsiella_pneumoniae_isolated_from_urinary_catheter_tips_in_patients_from_icu_and_ccu_in_dhq_teaching_hospital_gujranwala.pdf" target="_blank" class="article-link">Evaluation of Multi-Drug Resistance in Biofilm Forming Klebsiella  Pneumoniae Isolated from Urinary Catheter Tips in Patients from ICU and  CCU in DHQ Teaching Hospital Gujranwala</a></td>
+          <td>MUHAMMAD UMAIR RAFIQ ¹, FARHEEN ANSARI² , MOMNA TARIQ ³,   ARSLAN AZHAR ⁴ , FAIQA ARSHAD ⁵,  AMBER NAYAB ⁶</td>
+          <td>Pakistan Journal of Medical &amp; Health Sciences (PJMHS);  Vol. 14, NO. 4</td>
+          <td>2020</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/incidence_clinical_evaluation_and_antimicrobial_susceptibility_pattern_of_bacteria_isolated_from_diabetic_patients.pdf" target="_blank" class="article-link">Incidence, Clinical Evaluation and Antimicrobial Susceptibility Pattern of Bacteria Isolated from Diabetic Patients</a></td>
+          <td>Javed Mahomood¹ ²  Shama Parveen ³, Nisar Ahmed¹ , Saba Shamim¹ , Arif Malik¹  and Syed Zeeshan Haider Naqvi¹ *</td>
+          <td>Pakistan Journal of Pharmaceutical Sciences; Vol.33, No.6(Suppl), pp.2837-2846</td>
+          <td>2020</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/antimicrobial_susceptibility_behavior_of_bacterial_isolates_from_different_clinical_samples_at_nishtar_hospital_multan.pdf" target="_blank" class="article-link">ANTIMICROBIAL SUSCEPTIBILITY BEHAVIOR OF BACTERIAL ISOLATES FROM DIFFERENT CLINICAL SAMPLES AT NISHTAR HOSPITAL MULTAN</a></td>
+          <td>Maria Suhail¹, Nadia Iqbal², Khalid Usman³, Farah Deeba²*</td>
+          <td>Pakistan Journal of Biochemistry and Biotechnology;  Vol. 1 No. 1</td>
+          <td>2020</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/bacteria_causing_urinary_tract_infection_among_children_and_their_antimicrobial_susceptibility_patterns.pdf" target="_blank" class="article-link">Bacteria Causing Urinary Tract Infection Among Children  and Their Antimicrobial Susceptibility Patterns</a></td>
+          <td>Saeeda Nabat ul Hassan, Khushbu Farva, Ghulam Asghar Bhutta,  Sadia Zia, Yasmeen Lashari, Mahreen Mahmood</td>
+          <td>Rawal Medical Journal: Vol. 46, No. 4</td>
+          <td>2021</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/management_of_cardiac_arrest_following_severe_anaemia_a_case_report.pdf" target="_blank" class="article-link">Management of Cardiac Arrest Following Severe Anaemia- A Case Report</a></td>
+          <td>Adnan Shahid, Haji Ahmad Jasra*, M. Ali, Maria Saad, Sarfraz Janjua</td>
+          <td>JHBS Medical and Dental College Journal; Vol. 1(4)</td>
+          <td>2021</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/frequency_and_antimicrobial_susceptibility_pattern_of_pseudomonas_aeruginosa_in_human_pus_samples_at_holy_family_hospital_rawalpindi.pdf" target="_blank" class="article-link">Frequency and Antimicrobial Susceptibility Pattern of Pseudomonas  Aeruginosa in Human Pus Samples at Holy Family Hospital Rawalpindi</a></td>
+          <td>Ali MM ¹ , Mansoor R  ², Zahra QA ³, Liangliang L  ⁴, Gangguo W⁵ , Ali R ³,, Kazmi A ⁶* and Khan MI ³</td>
+          <td>Journal of Microbiology &amp; Biotechnology; 6(1)</td>
+          <td>2021</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/antibiogram_analysis_of_salmonella_paratyphi_a_isolated_from_gall_bladder_patients_in_district_peshawar_pakistan.pdf" target="_blank" class="article-link">Antibiogram Analysis of Salmonella paratyphi A Isolated from Gall Bladder  Patients in District Peshawar, Pakistan</a></td>
+          <td>Muhammad Nazir Uddin¹, Alveena Mukhtiar², Muddasir Khan³,  Ghadir Ali², Shah Khalid⁴, Sajeela Akbar³, Wajid Khan¹, Fawad Hayat³,  Taj-Ud-Din¹</td>
+          <td>BioScientific Review (BSR) Volume 4 Issue 4</td>
+          <td>2022</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/prevalence_of_bacteria_isolated_from_the_patients_admitted_in_intensive_care_unit_and_their_antibiotic_susceptibility.pdf" target="_blank" class="article-link">Prevalence of Bacteria Isolated from the Patients Admitted in Intensive Care  Unit and Their Antibiotic Susceptibility</a></td>
+          <td>Saeeda Nabat-ul-Hassan, Khushbu Farva, Ghulam Asghar Bhutta, Sadia Zia,  Yasmeen Lashari, Mahreen Mahmood</td>
+          <td>Rawal Medical Journal: Vol. 47, No. 2</td>
+          <td>2022</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/causative_organisms_in_neonatal_sepsis_and_their_antibiotic_sensitivity_and_resistance_pattern.pdf" target="_blank" class="article-link">Causative Organisms in Neonatal Sepsis and Their Antibiotic Sensitivity  and Resistance Pattern</a></td>
+          <td>NADIA MAZHAR¹, AMMARA AYUB ², SAJID ALI SHAH³, SEHRISH ANJUM ⁴,  SAEED ZAMAN ⁵, LUTFULLAH GOHEER ⁶</td>
+          <td>Pakistan Journal of Medical &amp; Health Sciences (PJMHS);   Vol. 16, No. 03</td>
+          <td>2022</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/phylogenetic_analysis_and_molecular_characterization_of_antibiotic_resistant_genes_of_proteus_mirabilis_recovered_from_infected_patients_of_skin_and_soft_tissue_wounds.pdf" target="_blank" class="article-link">Phylogenetic Analysis And Molecular Characterization Of Antibiotic  Resistant Genes Of Proteus Mirabilis Recovered From Infected Patients Of Skin And Soft Tissue Wounds</a></td>
+          <td>Naheed¹, Aakash Ahmad Khattak ² ³, Safia Rahman ², Sadiq Azam ³,  Noor Rehman ² ³, Muhammad Asghar ²* , Aamir Aziz ⁴</td>
+          <td>Journal of Pharmaceutical Negative Results;   Volume 14, Issue 03</td>
+          <td>2023</td>
+        </tr>
+    
+        <tr>
+          <td><a href="pdfs/comparison_of_mesh_fixation_with_prolene_suture_and_staple_gun_in_terms_of_post_operative_outcome_following_inguinal_hernioplasty.pdf" target="_blank" class="article-link">Comparison of Mesh Fixation with Prolene Suture and Staple Gun in Terms of Post-Operative Outcome Following Inguinal Hernioplasty</a></td>
+          <td>¹ Dr. Laila Yaqoob, ² Dr. Maria Riasat, ³ Dr. Muhammad Bilal,  ⁴ Dr.Shehzada Ameer Ahmad Babar, ⁵ Dr. Salman Ishaq, ⁶ Dr. Farhan Shahzad</td>
+          <td>International Journal of Advanced Multidisciplinary Research  and Studies; 4(2):713-716</td>
+          <td>2024</td>
+        </tr>
+    
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <span>BIOCARE MARKETING DEPARTMENT</span>
+    <img src="logo.png" alt="Biocare Logo">
+  </footer>
+
+  <script>
+    $(document).ready(function() {
+      $('#studiesTable').DataTable({
+        pageLength: 10,
+        lengthChange: false,
+        searching: false,
+        paging: true,
+        info: false,
+        autoWidth: false
+      });
+    });
+  </script>
+
+</body>
+</html>
